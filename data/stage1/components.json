@@ -1,0 +1,170 @@
+{
+  "stage": 1,
+  "scope": "lowercase-core",
+  "description": "Vietnamese component model for Vifont Stage 1. Focus on lowercase generation, stacked marks, preview strings, and per-glyph override state.",
+  "baseGlyphs": [
+    {
+      "glyph": "a",
+      "structuralMarks": ["breve", "circumflex"],
+      "toneMarks": ["grave", "acute", "hookAbove", "tilde", "dotBelow"]
+    },
+    {
+      "glyph": "e",
+      "structuralMarks": ["circumflex"],
+      "toneMarks": ["grave", "acute", "hookAbove", "tilde", "dotBelow"]
+    },
+    {
+      "glyph": "i",
+      "structuralMarks": [],
+      "toneMarks": ["grave", "acute", "hookAbove", "tilde", "dotBelow"],
+      "notes": ["dropDotWhenTopMark=true"]
+    },
+    {
+      "glyph": "o",
+      "structuralMarks": ["circumflex", "horn"],
+      "toneMarks": ["grave", "acute", "hookAbove", "tilde", "dotBelow"]
+    },
+    {
+      "glyph": "u",
+      "structuralMarks": ["horn"],
+      "toneMarks": ["grave", "acute", "hookAbove", "tilde", "dotBelow"]
+    },
+    {
+      "glyph": "y",
+      "structuralMarks": [],
+      "toneMarks": ["grave", "acute", "hookAbove", "tilde", "dotBelow"],
+      "notes": ["dotBelowMayShiftRight=true"]
+    },
+    {
+      "glyph": "d",
+      "structuralMarks": ["bar"],
+      "toneMarks": []
+    }
+  ],
+  "structuralMarks": [
+    {
+      "id": "breve",
+      "targets": ["a"],
+      "outputs": ["ă"]
+    },
+    {
+      "id": "circumflex",
+      "targets": ["a", "e", "o"],
+      "outputs": ["â", "ê", "ô"]
+    },
+    {
+      "id": "horn",
+      "targets": ["o", "u"],
+      "outputs": ["ơ", "ư"]
+    },
+    {
+      "id": "bar",
+      "targets": ["d"],
+      "outputs": ["đ"]
+    }
+  ],
+  "toneMarks": [
+    {
+      "id": "grave",
+      "unicode": "U+0300",
+      "sample": "à"
+    },
+    {
+      "id": "acute",
+      "unicode": "U+0301",
+      "sample": "á"
+    },
+    {
+      "id": "hookAbove",
+      "unicode": "U+0309",
+      "sample": "ả"
+    },
+    {
+      "id": "tilde",
+      "unicode": "U+0303",
+      "sample": "ã"
+    },
+    {
+      "id": "dotBelow",
+      "unicode": "U+0323",
+      "sample": "ạ"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "top",
+      "usedBy": ["plain top marks on a, e, i, o, u, y"]
+    },
+    {
+      "name": "_top",
+      "usedBy": ["top mark self anchor"]
+    },
+    {
+      "name": "top_viet",
+      "usedBy": ["stacked top marks after breve, circumflex, horn"]
+    },
+    {
+      "name": "_top_viet",
+      "usedBy": ["structural mark self anchor for Vietnamese stacking"]
+    },
+    {
+      "name": "bottom",
+      "usedBy": ["dot below placement"]
+    },
+    {
+      "name": "_bottom",
+      "usedBy": ["dot below self anchor"]
+    },
+    {
+      "name": "bar_mid",
+      "usedBy": ["d to đ transformation"]
+    }
+  ],
+  "families": [
+    {
+      "family": "a",
+      "generated": ["a", "à", "á", "ả", "ã", "ạ", "ă", "ằ", "ắ", "ẳ", "ẵ", "ặ", "â", "ầ", "ấ", "ẩ", "ẫ", "ậ"]
+    },
+    {
+      "family": "e",
+      "generated": ["e", "è", "é", "ẻ", "ẽ", "ẹ", "ê", "ề", "ế", "ể", "ễ", "ệ"]
+    },
+    {
+      "family": "i",
+      "generated": ["i", "ì", "í", "ỉ", "ĩ", "ị"]
+    },
+    {
+      "family": "o",
+      "generated": ["o", "ò", "ó", "ỏ", "õ", "ọ", "ô", "ồ", "ố", "ổ", "ỗ", "ộ", "ơ", "ờ", "ớ", "ở", "ỡ", "ợ"]
+    },
+    {
+      "family": "u",
+      "generated": ["u", "ù", "ú", "ủ", "ũ", "ụ", "ư", "ừ", "ứ", "ử", "ữ", "ự"]
+    },
+    {
+      "family": "y",
+      "generated": ["y", "ỳ", "ý", "ỷ", "ỹ", "ỵ"]
+    },
+    {
+      "family": "d",
+      "generated": ["d", "đ"]
+    }
+  ],
+  "previewStrings": [
+    "a ă â e ê i o ô ơ u ư y đ",
+    "trường",
+    "nguyễn",
+    "quyền",
+    "hướng",
+    "thuỷ",
+    "điều ước",
+    "cộng hưởng",
+    "nghệ thuật"
+  ],
+  "overrideStates": [
+    "formula",
+    "ai_corrected",
+    "manual_override",
+    "locked"
+  ]
+}

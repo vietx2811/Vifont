@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf6ea;
+  --foreground: #1f1a17;
+  --paper: #fbf6ea;
+  --wash: #f1ebdd;
+  --ink: #1f1a17;
+  --red: #c62828;
+  --red-dark: #941d1d;
+  --yellow: #f4c542;
+  --green: #1e8e3e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-vifont-paper: var(--paper);
+  --color-vifont-wash: var(--wash);
+  --color-vifont-ink: var(--ink);
+  --color-vifont-red: var(--red);
+  --color-vifont-red-dark: var(--red-dark);
+  --color-vifont-yellow: var(--yellow);
+  --color-vifont-green: var(--green);
+  --font-sans: var(--font-be-vietnam);
+  --font-display: var(--font-lexend);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-be-vietnam), sans-serif;
+}
+
+a,
+button,
+input,
+textarea {
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+::selection {
+  background: rgba(198, 40, 40, 0.2);
+}
+
+input[type="range"] {
+  width: 100%;
+}
